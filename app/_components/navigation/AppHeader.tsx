@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { UserButton } from "@clerk/nextjs";
 import { usePathname } from "next/navigation";
 import { Image as ImageIcon, MessageSquare, Orbit } from "lucide-react";
 
@@ -39,7 +40,7 @@ export const AppHeader = () => {
 
       <div className="flex shrink-0 items-center gap-2">
         <span className="hidden text-sm text-zinc-300 sm:inline">My account</span>
-        auth button end bichigdene
+      <UserButton/>
       </div>
     </header>
   );
