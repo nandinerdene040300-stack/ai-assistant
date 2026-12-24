@@ -2,7 +2,7 @@
 
 import type { PropsWithChildren } from "react";
 import { Image, Image as ImageIcon, Loader } from "lucide-react";
-import { useWorkspaceContext } from "./workspace/WorkspaceProvider";
+import { useWorkspaceContext } from "../../workspace/WorkspaceProvider";
 
 export const ImagePageContent = ({ children }: PropsWithChildren) => {
   const { image, pending } = useWorkspaceContext();

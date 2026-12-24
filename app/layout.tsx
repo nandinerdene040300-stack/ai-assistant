@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { ClerkProvider } from "@clerk/nextjs";
 import { auth } from "@clerk/nextjs/server";
 import { AppHeader, SignInWelcome } from "./_components";
-import { WorkspaceProvider } from "./generate-image/_components/workspace/WorkspaceProvider";
+import { WorkspaceProvider } from "./workspace/WorkspaceProvider";
 
 export const metadata: Metadata = {
   title: "AI Assistant",
