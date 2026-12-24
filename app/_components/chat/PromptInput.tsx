@@ -4,13 +4,11 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { type SubmitEvent, useEffect, useRef, useState } from "react";
 import { ArrowUp, Image as ImageIcon, LoaderCircle, MessageSquare } from "lucide-react";
-import { useWorkspaceContext } from "@/app/generate-image/_components/workspace/WorkspaceProvider";
+import { useWorkspaceContext } from "@/app/workspace/WorkspaceProvider";
 
 type PromptInputProps = {
   mode: "chat" | "image";
-  pending: boolean;
   compact?: boolean;
-  send: (prompt: string) => Promise<boolean>;
 };
 
 export const PromptInput = ({ mode }: PromptInputProps) => {
@@ -41,8 +39,8 @@ export const PromptInput = ({ mode }: PromptInputProps) => {
           maxLength={8000}
           disabled={pending}
           onChange={(event) => setPrompt(event.target.value)}
-          onKeyDown={(event) => {
-            if (event.key !== "Enter" || event.nativeEvent.isComposing) return;
+          onKeyUp={(event) => {
+            if (event.key !== "Enter") return;
             event.preventDefault();
             if (!pending && prompt.trim()) event.currentTarget.form?.requestSubmit();
           }}
