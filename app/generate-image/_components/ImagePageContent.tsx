@@ -1,7 +1,7 @@
 "use client";
 
 import type { PropsWithChildren } from "react";
-import { Image, Image as ImageIcon, Loader } from "lucide-react";
+import { Download, DownloadIcon, Image, Image as ImageIcon, Loader } from "lucide-react";
 import { useWorkspaceContext } from "../../workspace/WorkspaceProvider";
 
 export const ImagePageContent = ({ children }: PropsWithChildren) => {
@@ -19,15 +19,34 @@ export const ImagePageContent = ({ children }: PropsWithChildren) => {
         </section>
         <section className="min-w-0 space-y-4">
           <h2 className="text-lg font-semibold">Current image</h2>
-          <div className="grid min-h-80 place-items-center rounded-3xl border border-white/10 bg-white/3 p-4 sm:min-h-112">
-            <div className="max-w-sm space-y-3 text-center">
-              <div className="mx-auto grid size-12 place-items-center rounded-2xl border border-teal-300/20 bg-teal-300/10">
-                {pending ? <Loader size={22} className="text-teal-300 animate-spin" /> : <Image className="text-sidebar-ring" size={16.5} />}
+
+          <div className="grid min-h-80 rounded-3xl space-y-3 place-items-center border border-white/10 bg-white/3 p-4 sm:min-h-112">
+            {!image?.url && (
+              <div className="max-w-sm space-y-3 text-center">
+                <div className="mx-auto grid size-12 place-items-center rounded-2xl border border-teal-300/20 bg-teal-300/10">
+                  {pending ? <Loader size={22} className="text-teal-300 animate-spin" /> : <Image className="text-sidebar-ring" size={16.5} />}
+                </div>
+
+                <p className="font-medium text-zinc-200">Your image will appear here</p>
+
+                <p className="text-sm leading-6 text-zinc-500">Describe a scene, subject, or style to get started.</p>
               </div>
-              <p className="font-medium text-zinc-200">Your image will appear here</p>
-              <p className="text-sm leading-6 text-zinc-500">Describe a scene, subject, or style to get started.</p>
-            </div>
-            <img className={`z-10 ${pending ? "hidden" : ""}`} src={image?.url} alt={image?.prompt} />
+            )}
+
+            {image?.url && (
+              <>
+                <img className="z-10" src={image?.url} alt={image?.prompt} />
+
+                <div className="flex flex-wrap items-center justify-between gap-3 text-sm leading-6 text-zinc-400">
+                  <p>{image?.prompt}</p>
+
+                  <a href={image?.url} download="generated-image.png" className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-teal-300 px-3 py-2 font-medium text-teal-950 hover:bg-teal-200">
+                    <DownloadIcon size={15} />
+                    Download
+                  </a>
+                </div>
+              </>
+            )}
           </div>
         </section>
       </div>

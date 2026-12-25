@@ -48,7 +48,7 @@ export const PromptInput = ({ mode }: PromptInputProps) => {
         <div className="flex items-center justify-between gap-3 px-1 pt-2">
           <div className="flex min-w-0 items-center gap-2 text-xs text-zinc-400">
             <ModeIcon className="shrink-0 text-teal-300" size={16} />
-            <span className="hidden sm:inline">{mode === "image" ? "Image generation · Enter to send, Shift + Enter for a new line" : "AI Assistant"}</span>
+            <span className="hidden sm:inline">{mode === "image" ? "Image generation" : "AI Assistant"}</span>
           </div>
           <Button type="submit" className="rounded-xl bg-teal-300 px-4 font-semibold text-teal-950 hover:bg-teal-200" disabled={pending || !prompt.trim()}>
             {pending ? <LoaderCircle className="motion-safe:animate-spin" size={17} /> : <ArrowUp size={18} />}
